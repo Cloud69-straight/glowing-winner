@@ -1,6 +1,7 @@
 package app.template.patches.heesay.vip
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 
 @Suppress("unused")
@@ -8,15 +9,15 @@ val unlockSvipPatch = bytecodePatch(
     name = "Unlock SVIP & Remove Ads",
     description = "Forces SVIP status (v.a() = 1) to hide SVIP banners, clear local ads, and bypass client-side SVIP paywalls."
 ) {
-    compatibleWith("com.blued.international"())
+    compatibleWith(Compatibility("com.blued.international"))
 
     execute {
         // 1. Force com.heesay.live_sdk.live_core.utils.v.a() to always return 1 (SVIP)
         mutableClassDefByOrNull("Lcom/heesay/live_sdk/live_core/utils/v;")?.let { clazz ->
             clazz.methods.firstOrNull { method ->
                 method.name == "a" &&
-                method.parameters.isEmpty() &&
-                method.returnType == "I"
+                    method.parameters.isEmpty() &&
+                    method.returnType == "I"
             }?.addInstructions(
                 0,
                 """
@@ -31,8 +32,8 @@ val unlockSvipPatch = bytecodePatch(
             listOf("d", "f", "h").forEach { targetName ->
                 clazz.methods.firstOrNull { method ->
                     method.name == targetName &&
-                    method.parameters.isEmpty() &&
-                    method.returnType == "Z"
+                        method.parameters.isEmpty() &&
+                        method.returnType == "Z"
                 }?.addInstructions(
                     0,
                     """
