@@ -7,9 +7,10 @@ import app.morphe.patcher.patch.bytecodePatch
 @Suppress("unused")
 val unlockSvipPatch = bytecodePatch(
     name = "Unlock SVIP & Remove Ads",
-    description = "Forces SVIP status (v.a() = 1) to hide SVIP banners, clear local ads, and bypass client-side SVIP paywalls."
+    description = "Forces SVIP status (v.a() = 1) to hide SVIP banners, clear local ads, and bypass client-side SVIP paywalls.",
+    default = false
 ) {
-    compatibleWith(Compatibility(packageName = "com.blued.international"))
+    compatibleWith(Compatibility("com.blued.international"))
 
     execute {
         // 1. Force com.heesay.live_sdk.live_core.utils.v.a() to always return 1 (SVIP)
