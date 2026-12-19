@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T08:31:11",
-  "description": "## [1.0.2](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.1...v1.0.2) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* RestoreNearbyVisitHeader.kt ([c3b9c5a](https://github.com/Cloud69-straight/glowing-winner/commit/c3b9c5a4fecac084c6e421fb1926a0f6092c6c2f))",
-  "download_url": "https://github.com/Cloud69-straight/glowing-winner/releases/download/v1.0.2/patches-1.0.2.mpp",
+  "created_at": "2026-12-19T10:57:13",
+  "description": "## [1.1.0](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.2...v1.1.0) (2026-12-19)\n\n### ✨ New Features\n\n* RemoveNearbyMrecAds.kt ([6f5ad14](https://github.com/Cloud69-straight/glowing-winner/commit/6f5ad14d501f0f46e3cc345cd16cbc1a468fc78b))",
+  "download_url": "https://github.com/Cloud69-straight/glowing-winner/releases/download/v1.1.0/patches-1.1.0.mpp",
   "signature_download_url": "",
-  "version": "1.0.2"
+  "version": "1.1.0"
 }
