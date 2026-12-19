@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.1...v1.0.2) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* RestoreNearbyVisitHeader.kt ([c3b9c5a](https://github.com/Cloud69-straight/glowing-winner/commit/c3b9c5a4fecac084c6e421fb1926a0f6092c6c2f))
+
 ## [1.0.1](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.0...v1.0.1) (2026-12-19)
 
 ### 🐛 Bug Fixes
