@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Cloud69-straight/glowing-winner/compare/v1.1.0...v1.2.0) (2026-12-19)
+
+### ✨ New Features
+
+* RemoveDiscoverVoiceRooms.kt ([6d45353](https://github.com/Cloud69-straight/glowing-winner/commit/6d4535325f0eba9c0d8f9f6ca1fbbd18c529c14c))
+
 ## [1.1.0](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.2...v1.1.0) (2026-12-19)
 
 ### ✨ New Features
