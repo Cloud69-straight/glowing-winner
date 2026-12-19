@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.0...v1.0.1) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* NearbyVisitHeaderView ([6a1884f](https://github.com/Cloud69-straight/glowing-winner/commit/6a1884fe815b4cb2d75fa826d00b11ccba41bcc6))
+
 ## 1.0.0 (2026-12-18)
 
 ### ✨ New Features
