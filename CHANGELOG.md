@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.2...v1.1.0) (2026-12-19)
+
+### ✨ New Features
+
+* RemoveNearbyMrecAds.kt ([6f5ad14](https://github.com/Cloud69-straight/glowing-winner/commit/6f5ad14d501f0f46e3cc345cd16cbc1a468fc78b))
+
 ## [1.0.2](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.1...v1.0.2) (2026-12-19)
 
 ### 🐛 Bug Fixes
