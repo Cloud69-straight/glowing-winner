@@ -3,7 +3,9 @@ package app.template.patches.heesay.ui
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -23,34 +25,40 @@ val restoreNearbyVisitHeaderPatch = bytecodePatch(
     execute {
         val targetClass = mutableClassDefByOrNull(
             "Lcom/blued/international/ui/nearby/bizview/nearby/visit/NearbyVisitHeaderView;"
-        ) ?: return@execute
+        ) ?: throw PatchException("NearbyVisitHeaderView class not found")
 
         val method = targetClass.methods.firstOrNull {
             it.name == "b" && it.parameterTypes == listOf("I", "I", "I", "I", "I")
-        } ?: return@execute
+        } ?: throw PatchException("NearbyVisitHeaderView.b(IIIII)V not found")
 
-        val instructions = method.implementation?.instructions ?: return@execute
+        val instructions = method.implementation?.instructions?.toList()
+            ?: throw PatchException("NearbyVisitHeaderView.b has no implementation")
 
-        // Locate the invoke-static to VipConfigManager$a.f()Z inside b(IIIII)V
         val invokeIndex = instructions.indexOfFirst { insn ->
-            if (insn !is ReferenceInstruction) return@indexOfFirst false
-            val ref = insn.reference as? MethodReference ?: return@indexOfFirst false
-            ref.definingClass == "Lcom/blued/international/ui/vip/util/VipConfigManager\$a;" &&
-                ref.name == "f" &&
-                ref.returnType == "Z" &&
-                ref.parameterTypes.isEmpty()
+            insn.opcode == Opcode.INVOKE_STATIC &&
+                insn is ReferenceInstruction &&
+                (insn.reference as? MethodReference)?.let { ref ->
+                    ref.definingClass == "Lcom/blued/international/ui/vip/util/VipConfigManager\$a;" &&
+                        ref.name == "f" &&
+                        ref.returnType == "Z" &&
+                        ref.parameterTypes.isEmpty()
+                } == true
         }
 
-        if (invokeIndex >= 0) {
-            val moveResultIndex = (invokeIndex + 1 until instructions.size).firstOrNull { idx ->
-                instructions[idx].opcode.name.startsWith("MOVE_RESULT")
-            } ?: return@execute
-
-            val reg = (method.getInstruction(moveResultIndex) as OneRegisterInstruction).registerA
-            // Only safe for v0-v15; if your build uses v16+, swap to a branch-nop fallback
-            if (reg <= 15) {
-                method.replaceInstruction(moveResultIndex, "const/4 v$reg, 0x0")
-            }
+        if (invokeIndex < 0) {
+            throw PatchException("VipConfigManager\$a.f()Z call not found in NearbyVisitHeaderView.b")
         }
+
+        val moveResultIndex = invokeIndex + 1
+        val moveResultInsn = method.getInstruction(moveResultIndex)
+        if (moveResultInsn.opcode != Opcode.MOVE_RESULT) {
+            throw PatchException("Expected MOVE_RESULT after invoke-static, got ${moveResultInsn.opcode}")
+        }
+
+        val reg = (moveResultInsn as OneRegisterInstruction).registerA
+
+        // Replace invoke-static + move-result with nop + const/4 v6, 0x0
+        method.replaceInstruction(invokeIndex, "nop")
+        method.replaceInstruction(moveResultIndex, "const/4 v$reg, 0x0")
     }
 }
