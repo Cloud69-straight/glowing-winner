@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T12:18:36",
-  "description": "## 1.0.0 (2026-12-18)\n\n### ✨ New Features\n\n* add Unlock SVIP & Remove Ads patch ([cbfe8fd](https://github.com/Cloud69-straight/glowing-winner/commit/cbfe8fdc8ea831a11ecc5c34b155a95f61d8e573))\n* add Unlock SVIP & Remove Ads patch ([173aced](https://github.com/Cloud69-straight/glowing-winner/commit/173aced95bb613b94d68198ed47b0d5edccc0461))\n* add Unlock SVIP & Remove Ads patch ([aaf909e](https://github.com/Cloud69-straight/glowing-winner/commit/aaf909e22e0f5e43946a3f8c486b1b8bd2dd786b))\n* add Unlock SVIP & Remove Ads patch ([32b9cbf](https://github.com/Cloud69-straight/glowing-winner/commit/32b9cbf5179a025072f682e5d068227a7113995d))\n* add Unlock SVIP & Remove Ads patch ([78d4f4c](https://github.com/Cloud69-straight/glowing-winner/commit/78d4f4cbd2ee805cdd9964a280881c786ff85161))",
-  "download_url": "https://github.com/Cloud69-straight/glowing-winner/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-19T07:15:51",
+  "description": "## [1.0.1](https://github.com/Cloud69-straight/glowing-winner/compare/v1.0.0...v1.0.1) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* NearbyVisitHeaderView ([6a1884f](https://github.com/Cloud69-straight/glowing-winner/commit/6a1884fe815b4cb2d75fa826d00b11ccba41bcc6))",
+  "download_url": "https://github.com/Cloud69-straight/glowing-winner/releases/download/v1.0.1/patches-1.0.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
